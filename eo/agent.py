@@ -116,7 +116,7 @@ def run(question: str, layers: set[str], model: str = MODEL):
     t0 = time.time()
     for _ in range(12):
         yield {"type": "thinking"}
-        resp = client.chat.completions.create(model=model, messages=msgs, tools=tools)
+        resp = client.chat.completions.create(model=model, messages=msgs, tools=tools, max_tokens=2048)
         msg = resp.choices[0].message
         msgs.append(msg.model_dump(exclude_none=True))
         if not msg.tool_calls:
